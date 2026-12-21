@@ -42,7 +42,17 @@ def discover():
         base=f"https://{OWNER}.github.io/{repo['name']}/"
         apps.append({'repo':repo['name'],'name':label,'description':repo.get('description') or '', 'url':base if repo['has_pages'] else None,'download':base+'download.html' if repo['has_pages'] and 'download.html' in names else None})
     return sorted(apps,key=lambda a:a['repo'])
-NOTE_DATA = {"img_digital_kun2": {"image": "assets/img_digital_kun2.png"}}
+# Keep these version-specific article links even when the note feed is unavailable.
+NOTE_DATA = {
+    "img_digital_kun": {
+        "note": "https://note.com/kentak2020/n/n61d1ce943553",
+        "image": "assets/img_digital_kun.png",
+    },
+    "img_digital_kun2": {
+        "note": "https://note.com/kentak2020/n/n893173d4ddb4",
+        "image": "assets/img_digital_kun2.png",
+    },
+}
 NOTE_MAGAZINE = "m8cd98d430c14"
 NOTE_AUTHOR = "kentak2020"
 
